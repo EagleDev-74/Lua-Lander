@@ -1,20 +1,22 @@
 using System;
 using TMPro;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class LandedUI : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI titleTextMesh;
     [SerializeField] private TextMeshProUGUI stateTextMesh;
+    [SerializeField] private TextMeshProUGUI nextButtonTextMesh;
     [SerializeField] private Button nextButton;
 
+    private Action _nextButtonClickAction;
+    
     private void Awake ()
     {
         nextButton.onClick.AddListener (() =>
         {
-            SceneManager.LoadScene (0);
+            _nextButtonClickAction ();
         });
     }
     private void Start ()
@@ -28,10 +30,15 @@ public class LandedUI : MonoBehaviour
         if (e.landingType == Lander.LandingType.Success)
         {
             titleTextMesh.SetText ("SUCCESSFUL LANDING!");
+            nextButtonTextMesh.SetText ("CONTINUE");
+            _nextButtonClickAction = GameManager.Instance.GoToNextLevel;
+            
         }
         else
         {
             titleTextMesh.SetText ("CRASHED!".Red (prefix: false));
+            nextButtonTextMesh.SetText ("RETRY");
+            _nextButtonClickAction = GameManager.Instance.RestartLevel;
         }
 
         stateTextMesh.SetText ($"{Mathf.Round (e.landingSpeed)}\n" +
