@@ -1,7 +1,6 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using Object = System.Object;
 
 public class Lander : MonoBehaviour
 {
@@ -52,7 +51,7 @@ public class Lander : MonoBehaviour
     [SerializeField] private float turnSpeedRight = -100f;
     
     private float _fuelAmount;
-    private float _fuelAmountMax = 10f;
+    private const float FUEL_AMOUNT_MAX = 10f;
     
     private State _state;
     
@@ -61,7 +60,7 @@ public class Lander : MonoBehaviour
     private void Awake ()
     {
         Instance = this;
-        _fuelAmount = _fuelAmountMax;
+        _fuelAmount = FUEL_AMOUNT_MAX;
         _landerRigidBody2D = GetComponent <Rigidbody2D> ();
         _landerRigidBody2D.gravityScale = 0f;
         _state = State.WaitingToStart;
@@ -212,9 +211,9 @@ public class Lander : MonoBehaviour
         {
             const float addFuelAmount = 10f;
             _fuelAmount += addFuelAmount;
-            if (_fuelAmount > _fuelAmountMax)
+            if (_fuelAmount > FUEL_AMOUNT_MAX)
             {
-                _fuelAmount = _fuelAmountMax;
+                _fuelAmount = FUEL_AMOUNT_MAX;
             }
 
             fuelPickUp.DestroySelf ();
@@ -235,7 +234,7 @@ public class Lander : MonoBehaviour
 
     public float GetFuelAmountNormalized ()
     {
-        return _fuelAmount / _fuelAmountMax;
+        return _fuelAmount / FUEL_AMOUNT_MAX;
     }
 
     public float GetSpeedX ()
