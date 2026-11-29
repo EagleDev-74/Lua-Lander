@@ -37,6 +37,7 @@ Transform:
   - {fileID: 8268907679964916691}
   - {fileID: 3812306121279422600}
   - {fileID: 8711095627508015331}
+  - {fileID: 4851283699570815634}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &-3730645696920319908
@@ -53,6 +54,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameLevel
   levelNumber: 1
   landerStartPositionTransform: {fileID: 8711095627508015331}
+  cameraStartTargetTransform: {fileID: 4851283699570815634}
+  zoomedOutOrthographicSize: 12
 --- !u!1 &5743025520980421656
 GameObject:
   m_ObjectHideFlags: 0
@@ -79,6 +82,37 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -1.5, y: 6, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8290501382125210324}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &5958423964123021563
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4851283699570815634}
+  m_Layer: 0
+  m_Name: CameraStartTarget
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4851283699570815634
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5958423964123021563}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -3.29418, y: 3.7458599, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -180,8 +214,8 @@ SpriteShapeRenderer:
   - {fileID: 21300000, guid: 608e61deb05c54660bebf5a4dd2ee02d, type: 3}
   - {fileID: 21300000, guid: 608e61deb05c54660bebf5a4dd2ee02d, type: 3}
   m_LocalAABB:
-    m_Center: {x: 0.48178673, y: 2.826787, z: 0}
-    m_Extent: {x: 20.121796, y: 9.002863, z: 0}
+    m_Center: {x: -1.5482483, y: 2.826787, z: 0}
+    m_Extent: {x: 22.151829, y: 9.002863, z: 0}
   m_SpriteSortPoint: 0
 --- !u!114 &6388343598050749770
 MonoBehaviour:
@@ -198,15 +232,7 @@ MonoBehaviour:
   m_Spline:
     m_IsOpenEnded: 0
     m_ControlPoints:
-    - position: {x: -19.299667, y: -6.1328344, z: 0}
-      leftTangent: {x: 0, y: 0, z: 0}
-      rightTangent: {x: 0, y: 0, z: 0}
-      mode: 0
-      height: 1
-      spriteIndex: 0
-      corner: 1
-      m_CornerMode: 1
-    - position: {x: -19.640009, y: -1.3149893, z: 0}
+    - position: {x: -23.700077, y: -6.0170336, z: 0}
       leftTangent: {x: 0, y: 0, z: 0}
       rightTangent: {x: 0, y: 0, z: 0}
       mode: 0
@@ -324,8 +350,7 @@ MonoBehaviour:
   m_Creator: {fileID: 0}
   m_Modifiers: []
   m_ColliderSegment:
-  - {x: -19.299667, y: -6.1328344}
-  - {x: -19.640009, y: -1.3149893}
+  - {x: -23.700077, y: -6.0170336}
   - {x: -19.375898, y: 4.470408}
   - {x: -17.306572, y: 11.82965}
   - {x: -9.793344, y: 6.4268436}
@@ -372,7 +397,7 @@ MonoBehaviour:
   - {x: 17.019379, y: -6.0171413}
   - {x: 17.028606, y: -6.0844235}
   - {x: 17.167595, y: -6.176076}
-  - {x: -19.299667, y: -6.1328344}
+  - {x: -23.700077, y: -6.0170336}
   m_ShadowSegment: []
 --- !u!60 &3417014697147648153
 PolygonCollider2D:
@@ -420,8 +445,7 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -19.299667, y: -6.1328344}
-      - {x: -19.640009, y: -1.3149893}
+    - - {x: -23.700077, y: -6.0170336}
       - {x: -19.375898, y: 4.470408}
       - {x: -17.306572, y: 11.82965}
       - {x: -9.793344, y: 6.4268436}
@@ -468,7 +492,7 @@ PolygonCollider2D:
       - {x: 17.019379, y: -6.0171413}
       - {x: 17.028606, y: -6.0844235}
       - {x: 17.167595, y: -6.176076}
-      - {x: -19.299667, y: -6.1328344}
+      - {x: -23.700077, y: -6.0170336}
   m_UseDelaunayMesh: 1
 --- !u!1001 &1014559702644237245
 PrefabInstance:
