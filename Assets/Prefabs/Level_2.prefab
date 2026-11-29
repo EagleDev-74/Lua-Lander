@@ -40,6 +40,7 @@ Transform:
   - {fileID: 7842110234185094260}
   - {fileID: 3128115348834035170}
   - {fileID: 8711095627508015331}
+  - {fileID: 4577388182730044513}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &-3730645696920319908
@@ -56,6 +57,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameLevel
   levelNumber: 2
   landerStartPositionTransform: {fileID: 8711095627508015331}
+  cameraStartTargetTransform: {fileID: 4577388182730044513}
+  zoomedOutOrthographicSize: 25
 --- !u!1 &5743025520980421656
 GameObject:
   m_ObjectHideFlags: 0
@@ -663,6 +666,37 @@ PolygonCollider2D:
       - {x: 34.336655, y: -4.953498}
       - {x: -46.325912, y: -4.9404993}
   m_UseDelaunayMesh: 1
+--- !u!1 &7270995213704857031
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4577388182730044513}
+  m_Layer: 0
+  m_Name: CameraStartTarget
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4577388182730044513
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7270995213704857031}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 7.89582, y: 18.44586, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8290501382125210324}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &123117056017489596
 PrefabInstance:
   m_ObjectHideFlags: 0
