@@ -14,42 +14,50 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   currentVersion: 1.00
   subtype: lunarLanderFree
-  lastShownTimestamp: 1795666262
+  lastShownTimestamp: 1795936857
   lastUpdateResponse:
     version: 1.00
     versionUrl: https://unitycodemonkey.com
-  checkedLastUpdateTimestamp: 1795666262
+  checkedLastUpdateTimestamp: 1795936857
   lastQOTDResponse:
-    questionId: 348
-    questionText: 'Let''s say I saved my game data in a text file and I am now trying to load it, does this work?
+    questionId: 365
+    questionText: 'What is the possible error in this code:
 
-      <p>string savedHealthData = "100";</p>
+      <p>tickTimer += Time.deltaTime;</p>
 
-      <p>int healthAmount = savedHealthData;</p>'
-    answerA: Yes
-    answerB: No
-    answerC: Yes but healthAmount will be 0
+      <p>if (tickTimer &gt;= TICK_TIMER_MAX) {</p>
+
+      <p>&nbsp; &nbsp; tickTimer -= TICK_TIMER_MAX;</p>
+
+      <p>&nbsp; &nbsp; tick++;</p>
+
+      <p>&nbsp; &nbsp; OnTickEvent(this, EventArgs.Empty);</p>
+
+      <p>}</p>'
+    answerA: None
+    answerB: NullReferenceException
+    answerC: 2 ticks at once
     answerD: 
     answerE: 
-  lastQotdTimestamp: 1795666262
+  lastQotdTimestamp: 1795936857
   lastDynamicHeaderResponse:
-    topImageUrl: https://codemonkeyexternal.blob.core.windows.net/external/Misc/codeMonkeyToolkit50Off.png
-    topText: My Toolkit is 50% OFF! 50+ Tools and Elements to help you make games BETTER and FASTER!
-    topLink: toolkit
-    bottomText: Escape Tutorial Hell and level up your skills, try my Practice Lab for FREE!
-    bottomLink: practicelab
-  lastDynamicHeaderTimestamp: 1795666262
+    topImageUrl: https://codemonkeyexternal.blob.core.windows.net/external/Misc/codeMonkeyEndOfSummerBundleOct26.png
+    topText: Back for a limited time until the END OF SUMMER, 80% OFF all my Courses and Games!
+    topLink: summerbundle
+    bottomText: FREE Game Dev Insights every week straight to your inbox!
+    bottomLink: gamedevreport
+  lastDynamicHeaderTimestamp: 1795936857
   websiteLatestMessage:
     text: <a href="https://cmonkey.co/freecourses">Check out all my FREE courses! Click here!</a>
-  websiteLatestMessageTimestamp: 1795666262
+  websiteLatestMessageTimestamp: 1795936857
   websiteLatestVideos:
     videos:
-    - youTubeId: TPNjjCOjxB4
-      title: How to Change Unity Graphics Settings Through Code! (Unity Tutorial)
-    - youTubeId: sA8mwU_-OXc
-      title: BEST NEW Visual Assets to INSPIRE YOU! (SEPTEMBER 2026)
-    - youTubeId: MotmZgCod9A
-      title: MASSIVE Unity Save System Tutorial!
-    - youTubeId: A9Qlll9dDkY
-      title: TOP 10 NEW Systems and Tools SEPTEMBER 2026! | Unity Asset Store
-  websiteLatestVideosTimestamp: 1795666262
+    - youTubeId: 9ssyQx2jz5M
+      title: Steam Marketing EXPERT on how to find SUCCESS in 2027!
+    - youTubeId: uxMTXmWcF48
+      title: Why AI Skills are a GAME CHANGER for your Assets!
+    - youTubeId: XX99tMlUcZw
+      title: My thoughts on AI Game Dev and the future of this channel.
+    - youTubeId: Um0NY3AYAcY
+      title: TOP 10 FREE NEW Assets NOVEMBER 2026!
+  websiteLatestVideosTimestamp: 1795936857
