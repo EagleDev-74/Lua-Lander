@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class Lander : MonoBehaviour
 {
@@ -74,7 +73,7 @@ public class Lander : MonoBehaviour
         {
             default:
             case State.WaitingToStart:
-                if (Keyboard.current.wKey.isPressed || Keyboard.current.aKey.isPressed || Keyboard.current.dKey.isPressed)
+                if (GameInput.Instance.IsUpActionPressed () || GameInput.Instance.IsLeftActionPressed () || GameInput.Instance.IsRightActionPressed ())
                 {
                     // if any key is pressed
                     _landerRigidBody2D.gravityScale = GRAVITY_NORMAL;
@@ -84,7 +83,7 @@ public class Lander : MonoBehaviour
                 break;
             
             case State.Normal:
-                if (Keyboard.current.wKey.isPressed || Keyboard.current.aKey.isPressed || Keyboard.current.dKey.isPressed)
+                if (GameInput.Instance.IsUpActionPressed () || GameInput.Instance.IsLeftActionPressed () || GameInput.Instance.IsRightActionPressed ())
                 {
                     // if any key is pressed
                     FuelConsumption ();
@@ -96,19 +95,19 @@ public class Lander : MonoBehaviour
                     return;
                 }
 
-                if (Keyboard.current.wKey.isPressed)
+                if (GameInput.Instance.IsUpActionPressed ())
                 {
                     _landerRigidBody2D.AddForce (transform.up * (force * Time.fixedDeltaTime));
                     OnUpForce?.Invoke (this, EventArgs.Empty);
                 }
 
-                if (Keyboard.current.aKey.isPressed)
+                if (GameInput.Instance.IsLeftActionPressed ())
                 {
                     _landerRigidBody2D.AddTorque (turnSpeedLeft * Time.fixedDeltaTime);
                     OnLeftForce?.Invoke (this, EventArgs.Empty);
                 }
 
-                if (Keyboard.current.dKey.isPressed)
+                if (GameInput.Instance.IsRightActionPressed ())
                 {
                     _landerRigidBody2D.AddTorque (turnSpeedRight * Time.fixedDeltaTime);
                     OnRightForce?.Invoke (this, EventArgs.Empty);
