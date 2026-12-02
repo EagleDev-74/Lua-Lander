@@ -73,7 +73,10 @@ public class Lander : MonoBehaviour
         {
             default:
             case State.WaitingToStart:
-                if (GameInput.Instance.IsUpActionPressed () || GameInput.Instance.IsLeftActionPressed () || GameInput.Instance.IsRightActionPressed ())
+                if (GameInput.Instance.IsUpActionPressed () || 
+                    GameInput.Instance.IsLeftActionPressed () || 
+                    GameInput.Instance.IsRightActionPressed () || 
+                    GameInput.Instance.GetMovementInputVector() != Vector2.zero)
                 {
                     // if any key is pressed
                     _landerRigidBody2D.gravityScale = GRAVITY_NORMAL;
@@ -83,7 +86,10 @@ public class Lander : MonoBehaviour
                 break;
             
             case State.Normal:
-                if (GameInput.Instance.IsUpActionPressed () || GameInput.Instance.IsLeftActionPressed () || GameInput.Instance.IsRightActionPressed ())
+                if (GameInput.Instance.IsUpActionPressed () || 
+                    GameInput.Instance.IsLeftActionPressed () || 
+                    GameInput.Instance.IsRightActionPressed () || 
+                    GameInput.Instance.GetMovementInputVector() != Vector2.zero)
                 {
                     // if any key is pressed
                     FuelConsumption ();
@@ -94,20 +100,22 @@ public class Lander : MonoBehaviour
                     // no fuel
                     return;
                 }
-
-                if (GameInput.Instance.IsUpActionPressed ())
+                
+                float gamepadDeadZone = 0.4f;
+                
+                if (GameInput.Instance.IsUpActionPressed () || GameInput.Instance.GetMovementInputVector().y > gamepadDeadZone)
                 {
                     _landerRigidBody2D.AddForce (transform.up * (force * Time.fixedDeltaTime));
                     OnUpForce?.Invoke (this, EventArgs.Empty);
                 }
 
-                if (GameInput.Instance.IsLeftActionPressed ())
+                if (GameInput.Instance.IsLeftActionPressed () || GameInput.Instance.GetMovementInputVector().x < -gamepadDeadZone)
                 {
                     _landerRigidBody2D.AddTorque (turnSpeedLeft * Time.fixedDeltaTime);
                     OnLeftForce?.Invoke (this, EventArgs.Empty);
                 }
 
-                if (GameInput.Instance.IsRightActionPressed ())
+                if (GameInput.Instance.IsRightActionPressed () || GameInput.Instance.GetMovementInputVector().x > gamepadDeadZone)
                 {
                     _landerRigidBody2D.AddTorque (turnSpeedRight * Time.fixedDeltaTime);
                     OnRightForce?.Invoke (this, EventArgs.Empty);
