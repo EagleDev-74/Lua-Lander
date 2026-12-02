@@ -33,4 +33,9 @@ public class GameInput : MonoBehaviour
     {
         return _inputActions.Player.LanderRight.IsPressed ();
     }
+
+    public Vector2 GetMovementInputVector ()
+    {
+        return _inputActions.Player.Movement.ReadValue<Vector2> ();
+    }
 }
