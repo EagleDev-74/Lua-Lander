@@ -1,10 +1,13 @@
+using System;
 using UnityEngine;
 
 public class GameInput : MonoBehaviour
-{
-    private InputSystem_Actions _inputActions;
-    
+{    
     public static GameInput Instance{ get; private set; }
+
+    public event EventHandler OnMenuButtonPressed;
+
+    private InputSystem_Actions _inputActions;
 
     private void Awake ()
     {
@@ -12,6 +15,13 @@ public class GameInput : MonoBehaviour
         
         _inputActions = new InputSystem_Actions ();
         _inputActions.Enable ();
+        
+        _inputActions.Player.Menu.performed += Menu_performed;
+    }
+
+    public void Menu_performed (UnityEngine.InputSystem.InputAction.CallbackContext ctx)
+    {
+        OnMenuButtonPressed?.Invoke (this, EventArgs.Empty);
     }
 
     private void OnDestroy ()
