@@ -9,9 +9,14 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance { get; private set; }
 
     private static int _levelNumber = 1;
+    private static int _totalScore  = 0;
+    
+    public event EventHandler OnGamePaused;
+    public event EventHandler OnGameUnPaused;
+    
     [SerializeField] private List <GameLevel> gameLevelList;
     [SerializeField] private CinemachineCamera cinemachineCamera;
-
+    
     private int _score;
     private float _time;
     private bool _isTimerActive;
@@ -26,10 +31,17 @@ public class GameManager : MonoBehaviour
         Lander.Instance.OnCoinPickUp += Lander_OnCoinPickUp;
         Lander.Instance.OnLanded += Lander_OnLanded;
         Lander.Instance.OnStateChanged += Lander_OnStateChanged;
+        
+        GameInput.Instance.OnMenuButtonPressed += GameInput_OnMenuButtonPressed;
 
         LoadCurrentLevel ();
     }
 
+    public void GameInput_OnMenuButtonPressed (object sender, EventArgs e)
+    {
+        PauseUnpauseGame ();
+    }
+    
     private void Lander_OnStateChanged (object sender, Lander.OnStateChangedEventArgs e)
     {
         _isTimerActive = e.state == Lander.State.Normal;
@@ -61,22 +73,36 @@ public class GameManager : MonoBehaviour
 
     private void LoadCurrentLevel ()
     {
+       GameLevel gameLevel = GetGameLevel ();
+       GameLevel spawnedGameLevel = Instantiate (gameLevel, Vector3.zero, Quaternion.identity);
+       Lander.Instance.transform.position = spawnedGameLevel.GetLanderStartPosition ();
+       cinemachineCamera.Target.TrackingTarget = spawnedGameLevel.GetCameraStartTargetTransform();
+       CinemachineCameraZoom2D.Instance.SetTargetOurthographicSize (spawnedGameLevel.GetZoomedOutOrthographicSize ());
+    }
+
+    private GameLevel GetGameLevel ()
+    {
         foreach (GameLevel gameLevel in gameLevelList)
         {
             if (gameLevel.GetLevelNumber () == _levelNumber)
             {
-                GameLevel spawnedGameLevel = Instantiate (gameLevel, Vector3.zero, Quaternion.identity);
-                Lander.Instance.transform.position = spawnedGameLevel.GetLanderStartPosition ();
-                cinemachineCamera.Target.TrackingTarget = spawnedGameLevel.GetCameraStartTargetTransform();
-                CinemachineCameraZoom2D.Instance.SetTargetOurthographicSize (spawnedGameLevel.GetZoomedOutOrthographicSize ());
+                return gameLevel;
             }
         }
+
+        return null;
     }
 
     private void AddScore (int addScoreAmount)
     {
         _score += addScoreAmount;
         Debug.Log (_score);
+    }
+
+    public static void ResetStaticData ()
+    {
+        _levelNumber = 1;
+        _totalScore = 0;
     }
 
     public int GetScore ()
@@ -89,19 +115,61 @@ public class GameManager : MonoBehaviour
         return _time;
     }
 
+    public int GetTotalScore ()
+    {
+        return _totalScore;
+    }
+    
     public void GoToNextLevel ()
     {
         _levelNumber++;
-        SceneManager.LoadScene (0);
+        _totalScore += _score;
+
+        if (GetGameLevel () == null)
+        {
+            //No More Levels
+            
+            SceneLoader.LoadScene (SceneLoader.Scene.GameOverScene);
+        }
+        else
+        {
+            // We Still Have More Levels
+            
+            SceneLoader.LoadScene (SceneLoader.Scene.GameScene);
+        }
+      
     }
 
     public void RestartLevel ()
     {
-        SceneManager.LoadScene (0);
+        SceneLoader.LoadScene (SceneLoader.Scene.GameScene);
     }
 
     public int GetLevelNumber ()
     {
         return _levelNumber;
+    }
+    
+    public void PauseUnpauseGame ()
+    {
+        if (Time.timeScale == 1f)
+        {
+            PauseGame ();
+        }
+        else
+        {
+            UnPauseGame ();
+        }
+    }
+    public void PauseGame ()
+    {
+        Time.timeScale = 0f;
+        OnGamePaused?.Invoke (this, EventArgs.Empty);
+    }
+    
+    public void UnPauseGame ()
+    {
+        Time.timeScale = 1f;
+        OnGameUnPaused?.Invoke (this, EventArgs.Empty);
     }
 }
