@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -8,18 +9,34 @@ namespace UI
     {
         [SerializeField] private Button resumeButton;
         [SerializeField] private Button mainMenuButton;
+        [SerializeField] private Button soundVolumeButton;
+        [SerializeField] private TextMeshProUGUI soundVolumeTextMesh;
+        [SerializeField] private Button musicVolumeButton;
+        [SerializeField] private TextMeshProUGUI musicVolumeTextMesh;
 
         private void Awake ()
         {
-         resumeButton.onClick.AddListener (() =>
-         {
+           soundVolumeButton.onClick.AddListener (() =>
+           {
+               SoundManager.Instance.ChangeSoundVolume ();
+               soundVolumeTextMesh.SetText ("SOUND " + SoundManager.Instance.GetSoundVolume ());
+           });
+           
+           musicVolumeButton.onClick.AddListener (() =>
+           {
+               MusicManager.Instance.ChangeMusicVolume ();
+               musicVolumeTextMesh.SetText ("MUSIC " + MusicManager.Instance.GetMusicVolume ());
+           });
+
+           resumeButton.onClick.AddListener (() =>
+           {
               GameManager.Instance.UnPauseGame ();
-         });
+           });
          
-         mainMenuButton.onClick.AddListener (() =>
-         {
+           mainMenuButton.onClick.AddListener (() =>
+           {
              SceneLoader.LoadScene (SceneLoader.Scene.MainMenuScene);
-         });
+           });
         }
 
         private void Start ()
@@ -27,6 +44,8 @@ namespace UI
             GameManager.Instance.OnGamePaused += GameManager_OnGamePaused;
             GameManager.Instance.OnGameUnPaused += GameManager_OnGameUnPaused;
             
+            soundVolumeTextMesh.SetText ("SOUND " + SoundManager.Instance.GetSoundVolume ());
+            musicVolumeTextMesh.SetText ("MUSIC " + MusicManager.Instance.GetMusicVolume ());
             Hide ();
         }
         
