@@ -16,6 +16,7 @@ public class Lander : MonoBehaviour
         public State state;
     }
     
+    public event EventHandler OnFuelPickUp;
     public event EventHandler OnCoinPickUp;
     public event EventHandler <OnLandedEventArguments> OnLanded;
 
@@ -222,8 +223,13 @@ public class Lander : MonoBehaviour
             {
                 _fuelAmount = FUEL_AMOUNT_MAX;
             }
+            
+            OnFuelPickUp?.Invoke (this, EventArgs.Empty);
+            {
+                fuelPickUp.DestroySelf ();
+            }
 
-            fuelPickUp.DestroySelf ();
+          
         }
 
         if (other.gameObject.TryGetComponent (out CoinPickUp coinPickUp))
