@@ -7,7 +7,7 @@ public class CinemachineCameraZoom2D : MonoBehaviour
     
     [SerializeField] private CinemachineCamera cinemachineCamera;
     
-    private float _targetOrthographicSize = 10f;
+    private float _targetOrthographicSize = 30f;
 
     public static CinemachineCameraZoom2D Instance { get; private set; }
 
@@ -16,10 +16,12 @@ public class CinemachineCameraZoom2D : MonoBehaviour
         Instance = this;
     }
 
-   public void Update ()
+    public void Update ()
     {
-       float zoomSpeed = 2f;
-        cinemachineCamera.Lens.OrthographicSize = Mathf.Lerp (cinemachineCamera.Lens.OrthographicSize, _targetOrthographicSize, Time.deltaTime * zoomSpeed);
+      float zoomSpeed = 2f;
+        cinemachineCamera.Lens.OrthographicSize = Mathf.Lerp (cinemachineCamera.Lens.OrthographicSize, _targetOrthographicSize,Time.deltaTime * zoomSpeed);
+        
+      
     } 
     
     
