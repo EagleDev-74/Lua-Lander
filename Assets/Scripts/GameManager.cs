@@ -2,14 +2,13 @@ using System;
 using System.Collections.Generic;
 using Unity.Cinemachine;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
 
     private static int _levelNumber = 1;
-    private static int _totalScore  = 0;
+    private static int _totalScore ;
     
     public event EventHandler OnGamePaused;
     public event EventHandler OnGameUnPaused;
@@ -77,7 +76,7 @@ public class GameManager : MonoBehaviour
        GameLevel spawnedGameLevel = Instantiate (gameLevel, Vector3.zero, Quaternion.identity);
        Lander.Instance.transform.position = spawnedGameLevel.GetLanderStartPosition ();
        cinemachineCamera.Target.TrackingTarget = spawnedGameLevel.GetCameraStartTargetTransform();
-       CinemachineCameraZoom2D.Instance.SetTargetOurthographicSize (spawnedGameLevel.GetZoomedOutOrthographicSize ());
+      // CinemachineCameraZoom2D.Instance.SetTargetOurthographicSize (spawnedGameLevel.GetZoomedOutOrthographicSize ());
     }
 
     private GameLevel GetGameLevel ()
@@ -152,7 +151,7 @@ public class GameManager : MonoBehaviour
     
     public void PauseUnpauseGame ()
     {
-        if (Time.timeScale == 1f)
+        if (Mathf.Approximately (Time.timeScale, 1f))
         {
             PauseGame ();
         }
