@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   currentVersion: 1.00
   subtype: lunarLanderFree
-  lastShownTimestamp: 1796740287
+  lastShownTimestamp: 1797259413
   lastUpdateResponse:
     version: 1.00
     versionUrl: https://unitycodemonkey.com
-  checkedLastUpdateTimestamp: 1796740287
+  checkedLastUpdateTimestamp: 1797259413
   lastQOTDResponse:
     questionId: 365
     questionText: 'What is the possible error in this code:
@@ -39,25 +39,25 @@ MonoBehaviour:
     answerC: 2 ticks at once
     answerD: 
     answerE: 
-  lastQotdTimestamp: 1796740287
+  lastQotdTimestamp: 1797259413
   lastDynamicHeaderResponse:
     topImageUrl: https://codemonkeyexternal.blob.core.windows.net/external/Misc/codeMonkeyEndOfSummerBundleOct26.png
     topText: Back for a limited time until the END OF SUMMER, 80% OFF all my Courses and Games!
     topLink: summerbundle
     bottomText: FREE Game Dev Insights every week straight to your inbox!
     bottomLink: gamedevreport
-  lastDynamicHeaderTimestamp: 1796740287
+  lastDynamicHeaderTimestamp: 1797259413
   websiteLatestMessage:
     text: <a href="https://cmonkey.co/freecourses">Check out all my FREE courses! Click here!</a>
-  websiteLatestMessageTimestamp: 1796740287
+  websiteLatestMessageTimestamp: 1797259413
   websiteLatestVideos:
     videos:
-    - youTubeId: 9ssyQx2jz5M
-      title: Steam Marketing EXPERT on how to find SUCCESS in 2027!
-    - youTubeId: uxMTXmWcF48
-      title: Why AI Skills are a GAME CHANGER for your Assets!
-    - youTubeId: XX99tMlUcZw
-      title: My thoughts on AI Game Dev and the future of this channel.
-    - youTubeId: Um0NY3AYAcY
-      title: TOP 10 FREE NEW Assets NOVEMBER 2026!
-  websiteLatestVideosTimestamp: 1796740287
+    - youTubeId: Bcn8Tx_D5_U
+      title: I Made a Game in Unity Spark!
+    - youTubeId: QrI_7v03SXE
+      title: TOP 10 NEW Tools and Visuals NOVEMBER 2026!
+    - youTubeId: Ct2X1Uypmg8
+      title: Steam just CANCELLED Next Fest!
+    - youTubeId: HneWznyXsSo
+      title: The SECRET to making AWESOME Games with AI!
+  websiteLatestVideosTimestamp: 1797259413
