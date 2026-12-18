@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   currentVersion: 1.00
   subtype: lunarLanderFree
-  lastShownTimestamp: 1797259413
+  lastShownTimestamp: 1797432349
   lastUpdateResponse:
     version: 1.00
     versionUrl: https://unitycodemonkey.com
-  checkedLastUpdateTimestamp: 1797259413
+  checkedLastUpdateTimestamp: 1797432349
   lastQOTDResponse:
     questionId: 365
     questionText: 'What is the possible error in this code:
@@ -39,17 +39,17 @@ MonoBehaviour:
     answerC: 2 ticks at once
     answerD: 
     answerE: 
-  lastQotdTimestamp: 1797259413
+  lastQotdTimestamp: 1797432349
   lastDynamicHeaderResponse:
     topImageUrl: https://codemonkeyexternal.blob.core.windows.net/external/Misc/codeMonkeyEndOfSummerBundleOct26.png
     topText: Back for a limited time until the END OF SUMMER, 80% OFF all my Courses and Games!
     topLink: summerbundle
     bottomText: FREE Game Dev Insights every week straight to your inbox!
     bottomLink: gamedevreport
-  lastDynamicHeaderTimestamp: 1797259413
+  lastDynamicHeaderTimestamp: 1797432349
   websiteLatestMessage:
     text: <a href="https://cmonkey.co/freecourses">Check out all my FREE courses! Click here!</a>
-  websiteLatestMessageTimestamp: 1797259413
+  websiteLatestMessageTimestamp: 1797432349
   websiteLatestVideos:
     videos:
     - youTubeId: Bcn8Tx_D5_U
@@ -60,4 +60,4 @@ MonoBehaviour:
       title: Steam just CANCELLED Next Fest!
     - youTubeId: HneWznyXsSo
       title: The SECRET to making AWESOME Games with AI!
-  websiteLatestVideosTimestamp: 1797259413
+  websiteLatestVideosTimestamp: 1797432349
